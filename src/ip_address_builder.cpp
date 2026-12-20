@@ -7,7 +7,8 @@
 pixelpingsclient::IPAddressBuilder::IPAddressBuilder(
     const Image& image,
     const boost::asio::ip::network_v6& server_prefix,
-    std::tuple<std::size_t, std::size_t> offset)
+    std::tuple<std::size_t, std::size_t> offset) :
+    _rng(std::random_device()())
 {
     const safe_size w = image.get_width();
     const safe_size h = image.get_height();
@@ -58,6 +59,11 @@ pixelpingsclient::IPAddressBuilder::IPAddressBuilder(
             this->_addresses.push_back(boost::asio::ip::make_address_v6(ip));
         }
     }
+}
+
+void pixelpingsclient::IPAddressBuilder::shuffle()
+{
+    std::ranges::shuffle(this->_addresses, this->_rng);
 }
 
 const std::vector<boost::asio::ip::address_v6>&

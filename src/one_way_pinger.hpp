@@ -22,7 +22,7 @@ namespace pixelpingsclient
     {
         public:
             explicit OneWayPinger(
-                const boost::asio::any_io_executor ex,
+                const boost::asio::any_io_executor& ex,
                 std::function<void(boost::system::error_code)> error_handler);
             void send_ping(const boost::asio::ip::address_v6& address);
 

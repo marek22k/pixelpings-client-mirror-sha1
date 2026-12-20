@@ -16,10 +16,11 @@ namespace pixelpingsclient
     {
         public:
             explicit PixelpingsClient(
-                const boost::asio::any_io_executor ex,
-                const IPAddressBuilder iba,
+                const boost::asio::any_io_executor& ex,
+                IPAddressBuilder iba,
                 uint32_t rate_limit,
                 bool loop,
+                bool sequential,
                 std::function<void(boost::system::error_code)>
                     _ping_error_handler,
                 std::function<void(boost::system::error_code)>
@@ -29,16 +30,19 @@ namespace pixelpingsclient
         private:
             [[nodiscard]] bool
                 has_transmitted_image_this_round() const noexcept;
+            void start_round();
             void tick();
 
-            OneWayPinger _owp;
             IPAddressBuilder _iba;
+            OneWayPinger _owp;
             std::function<void(boost::system::error_code)> _timer_error_handler;
             boost::asio::any_io_executor _ex;
             boost::asio::steady_timer _timer;
             boost::asio::chrono::nanoseconds _rate;
-            bool _loop;
             std::size_t _pixel_counter;
+            bool _loop;
+            bool _sequential;
+            bool _running;
     };
 } // namespace pixelpingsclient
 

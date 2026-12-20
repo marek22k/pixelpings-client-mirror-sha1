@@ -29,6 +29,7 @@ namespace pixelpingsclient
             [[nodiscard]] std::string get_server_prefix() const noexcept;
             [[nodiscard]] uint32_t get_rate_limit() const noexcept;
             [[nodiscard]] bool get_loop() const noexcept;
+            [[nodiscard]] bool get_sequential() const noexcept;
             [[nodiscard]] std::size_t get_offset_x() const noexcept;
             [[nodiscard]] std::size_t get_offset_y() const noexcept;
 
@@ -41,6 +42,7 @@ namespace pixelpingsclient
             std::string _server_prefix;
             uint32_t _rate_limit;
             bool _loop;
+            bool _sequential;
             std::size_t _offset_x;
             std::size_t _offset_y;
     };

@@ -26,6 +26,7 @@ int main(int argc, char * argv[]) // NOLINT(bugprone-exception-escape)
         const auto path_to_image = config.get_path_to_image();
         const auto rate_limit = config.get_rate_limit();
         const auto loop = config.get_loop();
+        const auto sequential = config.get_sequential();
         const auto offset =
             std::make_tuple(config.get_offset_x(), config.get_offset_y());
 
@@ -52,14 +53,14 @@ int main(int argc, char * argv[]) // NOLINT(bugprone-exception-escape)
         boost::asio::io_context io(
             boost::asio::config_from_string("scheduler.concurrency_hint=1"));
 
-        const std::function<void(boost::system::error_code)> error_handler_exit =
-            [](boost::system::error_code)
+        const std::function<void(boost::system::error_code)>
+            error_handler_exit = [](boost::system::error_code)
         {
             throw std::runtime_error("Fatal error");
         };
 
-        const std::function<void(boost::system::error_code)> error_handler_noexit =
-            [](boost::system::error_code)
+        const std::function<void(boost::system::error_code)>
+            error_handler_noexit = [](boost::system::error_code)
         {
             BOOST_LOG_TRIVIAL(info) << "Error, ignoring and continue.";
         };
@@ -67,6 +68,7 @@ int main(int argc, char * argv[]) // NOLINT(bugprone-exception-escape)
                                                iab,
                                                rate_limit,
                                                loop,
+                                               sequential,
                                                error_handler_noexit,
                                                error_handler_exit);
 

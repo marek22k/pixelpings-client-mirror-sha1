@@ -12,7 +12,7 @@ project(
         'optimization=2',
         'strip=true',
         'warning_level=3',
-        'werror=false',
+        'werror=true',
         'cpp_std=gnu++26',
         'b_asneeded=true',
         'b_lto=true',

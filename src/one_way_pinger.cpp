@@ -5,7 +5,7 @@
 #include "one_way_pinger.hpp"
 
 pixelpingsclient::OneWayPinger::OneWayPinger(
-    const boost::asio::any_io_executor ex,
+    const boost::asio::any_io_executor& ex,
     std::function<void(boost::system::error_code)> error_handler) :
     _error_handler(std::move(error_handler)),
     _socket(ex, boost::asio::ip::icmp::v6())
